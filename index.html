@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GradeBuddy usability study</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #f4f5f7; color: #1c2430; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width: 100%; max-width: 560px; background: #fff; border-radius: 20px; padding: 36px 32px; box-shadow: 0 10px 30px rgba(20, 30, 50, .08); text-align: center; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  p { color: #5f6b7a; margin: 0 0 24px; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  a { display: block; padding: 18px 12px; border-radius: 14px; background: #1c2430; color: #fff; text-decoration: none; font-weight: 700; font-size: 19px; }
+  a:hover, a:focus-visible { background: #34404f; }
+  small { display: block; margin-top: 22px; color: #8a94a3; font-size: 14px; }
+  @media (max-width: 420px) { .btns { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>GradeBuddy usability study</h1>
+  <p>Open the design you were asked to try. Sign in as the student, do the task, then return to the questionnaire.</p>
+  <div class="btns">
+    <a href="a/" data-d="gbA.">Design A</a>
+    <a href="b/" data-d="gbB.">Design B</a>
+  </div>
+  <small>Each button starts the design with fresh demo data.</small>
+</main>
+<script>
+  /* Start every participant from the same demo data: clear the chosen design's saved state */
+  document.querySelectorAll('a[data-d]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try {
+        var p = a.getAttribute('data-d');
+        Object.keys(localStorage).forEach(function (k) { if (k.indexOf(p) === 0) localStorage.removeItem(k); });
+      } catch (e) {}
+    });
+  });
+</script>
+</body>
+</html>
